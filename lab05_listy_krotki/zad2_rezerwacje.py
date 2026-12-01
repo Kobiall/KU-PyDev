@@ -22,3 +22,33 @@ SEATS_PER_ROW = 8
 reservations = []
 
 # TODO: Twój kod poniżej
+while True:
+    linia = input()
+    czesci = linia.split()
+    polecenie = czesci[0]
+    if polecenie == "rezerwuj":
+        rzad = int(czesci[1])
+        numer = int(czesci[2])
+        miejsce = (rzad, numer)
+        if rzad < 1 or rzad > ROWS or numer < 1 or numer > SEATS_PER_ROW:
+            print("Nie ma takiego miejsca")
+        elif miejsce in reservations:
+            print("Miejsce", miejsce, "jest zajęte")
+        else:
+            reservations.append(miejsce)
+            print("Zarezerwowano", miejsce)
+    elif polecenie == "anuluj":
+        rzad = int(czesci[1])
+        numer = int(czesci[2])
+        miejsce = (rzad, numer)
+        if miejsce in reservations:
+            reservations.remove(miejsce)
+        else:
+            print("Brak takiej rezerwacji")
+    elif polecenie == "lista":
+        print(sorted(reservations))
+    elif polecenie == "wolne":
+        wolne = ROWS * SEATS_PER_ROW - len(reservations)
+        print("Wolne miejsca:", wolne)
+    elif polecenie == "koniec":
+        break

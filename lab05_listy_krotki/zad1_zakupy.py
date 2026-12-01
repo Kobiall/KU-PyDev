@@ -16,3 +16,22 @@
 shopping = []
 
 # TODO: Twój kod poniżej
+while True:
+    linia = input()
+    polecenie, _, produkt = linia.partition(" ")
+    if polecenie == "dodaj":
+        shopping.append(produkt)
+    elif polecenie == "usuń":
+        if produkt in shopping:
+            shopping.remove(produkt)
+        else:
+            print("Nie ma takiego produktu")
+    elif polecenie == "sortuj":
+        shopping.sort()
+    elif polecenie == "pokaż":
+        if len(shopping) == 0:
+            print("Lista jest pusta")
+        else:
+            print(", ".join(shopping))
+    elif polecenie == "koniec":
+        break
