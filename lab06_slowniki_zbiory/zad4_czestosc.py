@@ -13,3 +13,16 @@
 #     (lambda dokładnie poznasz w labie 07 – na razie potraktuj ją jak przepis)
 
 # TODO: Twój kod poniżej
+tekst = input()
+slowa = tekst.split()
+licznik = {}
+for slowo in slowa:
+    if slowo in licznik:
+        licznik[slowo] = licznik[slowo] + 1
+    else:
+        licznik[slowo] = 1
+wynik = sorted(licznik.items(), key=lambda para: para[1], reverse=True)
+for para in wynik:
+    slowo = para[0]
+    liczba = para[1]
+    print(f"{slowo}: {liczba}")

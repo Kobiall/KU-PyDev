@@ -10,3 +10,18 @@
 # Sprawdzanie  x in seen  w zbiorze jest dużo szybsze niż w liście.
 
 # TODO: Twój kod poniżej
+tekst = input()
+slowa = tekst.split()
+widziane = set()
+unikalne = []
+usuniete = 0
+for slowo in slowa:
+    if slowo not in widziane:
+        widziane.add(slowo)
+        unikalne.append(slowo)
+    else:
+        usuniete = usuniete + 1
+alfabetycznie = sorted(widziane)
+print(f"Bez duplikatów: {' '.join(unikalne)}")
+print(f"Usunięto: {usuniete}")
+print(f"Unikalne (alfabetycznie): {' '.join(alfabetycznie)}")

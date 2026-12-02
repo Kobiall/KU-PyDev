@@ -14,3 +14,28 @@ ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 SHIFT = 3
 
 # TODO: Twój kod poniżej
+szyfrowane = {}
+deszyfrowanie = {}
+for i in range(26):
+    litera = ALPHABET[i]
+    pozycja = (i + SHIFT) % 26
+    nowa_litera = ALPHABET[pozycja]
+    szyfrowane[litera] = nowa_litera
+    deszyfrowanie[nowa_litera] = litera
+tryb = input()
+tekst = input()
+tekst = tekst.lower()
+wynik = ""
+if tryb == "s":
+    for znak in tekst:
+        if znak in szyfrowane:
+            wynik = wynik + szyfrowane[znak]
+        else:
+            wynik = wynik + znak
+elif tryb == "d":
+    for znak in tekst:
+        if znak in deszyfrowanie:
+            wynik = wynik + deszyfrowanie[znak]
+        else:
+            wynik = wynik + znak 
+print(wynik)
